@@ -1,0 +1,22 @@
+{
+  "name": "cratecheck",
+  "version": "1.0.0",
+  "description": "An offline loan-kit return check using a public Knolo knowledge pack and replayable receipts.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "test": "node --test test/desk.test.mjs && node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs",
+    "rebuild": "node scripts/verify.mjs rebuild",
+    "review": "node scripts/review.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "pin": {
+    "sha256": "f211dd764155b8ac75005cb8a3dddd4c39307b112d3ef0a31147c6eccede8f03",
+    "stateRoot": "sha256-5d8815b588e18ba9b00307ca0aa89d9ea949331fa7d3c0bcdbba98cc210852c7"
+  },
+  "checks": {
+    "layout": {
+      "query": "audio key",
+      "path": "cards/01-key.md",
+      "objectId": "sha256-8d9a3a05b2d362ff5a945af828a1531a557fc55f14f941507eaade9389e8c538",
+      "receiptId": "qr_e49c5eb3539c4f5e8a866dc5",
+      "bundleSha256": "sha256-4839b183e275e0f9e97fce3c347be1cecba9001615880790759dfd01fa6020eb"
+    },
+    "intake": {
+      "query": "seat ledger",
+      "path": "cards/02-intake.md",
+      "objectId": "sha256-9aa06fe57ffcc1c13686d789cc3b95b4135dd191f9275c15569ca9e485eeab3e",
+      "receiptId": "qr_b350c84215004b009f04a3bd",
+      "bundleSha256": "sha256-f344e0b49c9bd1bf67a6c9d6f92b276f338baf0020d4ce2e05e59aa582f83680"
+    },
+    "moves": {
+      "query": "empty cradle",
+      "path": "cards/03-moves.md",
+      "objectId": "sha256-c8330016245e6e2199d152acc490847f44f6f4682821a42055116428e2706e0f",
+      "receiptId": "qr_51ffe07ba35d4349abd85008",
+      "bundleSha256": "sha256-54bbdb770765de706ae270f40efc16cad938e0993e9a3455e7f479852ebb6aa5"
+    },
+    "rescan": {
+      "query": "independent rescan",
+      "path": "cards/04-rescan.md",
+      "objectId": "sha256-dbef47ae450d0be1a6fb21f16c7cc0eb45579bc5f754204816cc1d7d5575c088",
+      "receiptId": "qr_f8d88cb94ad64c3f942b472c",
+      "bundleSha256": "sha256-904269df108547636bd46764ae0aaad8bb0ed2891feff44fc1a3db4de8d0b7b4"
+    }
+  },
+  "rules": {
+    "layout": {
+      "key": "layout",
+      "kit": "RELIEF-06",
+      "order": [
+        "RIDGE",
+        "DELTA",
+        "DUNE",
+        "CONE",
+        "LAKE",
+        "FOLD"
+      ],
+      "columns": 3
+    },
+    "intake": {
+      "key": "intake",
+      "pad": "EMPTY",
+      "unknown": "HOLD",
+      "duplicates": "HOLD",
+      "missing": "HOLD",
+      "foreign": "HOLD"
+    },
+    "moves": {
+      "key": "moves",
+      "buffer": "PAD",
+      "capacity": 1,
+      "start": "lowest-misplaced-slot",
+      "destination": "vacant-only"
+    },
+    "rescan": {
+      "key": "rescan",
+      "freshPass": true,
+      "requireCorrectSlots": true,
+      "requireEmptyPad": true,
+      "autoRelease": false
+    }
+  }
+}

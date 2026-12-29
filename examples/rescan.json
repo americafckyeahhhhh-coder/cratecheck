@@ -1,0 +1,31 @@
+{
+  "kit": "RELIEF-06",
+  "passId": "PM-01",
+  "pad": "EMPTY",
+  "readings": [
+    {
+      "slot": 1,
+      "tile": "RIDGE"
+    },
+    {
+      "slot": 2,
+      "tile": "DELTA"
+    },
+    {
+      "slot": 3,
+      "tile": "DUNE"
+    },
+    {
+      "slot": 4,
+      "tile": "CONE"
+    },
+    {
+      "slot": 5,
+      "tile": "LAKE"
+    },
+    {
+      "slot": 6,
+      "tile": "FOLD"
+    }
+  ]
+}
