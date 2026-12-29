@@ -1,28 +1,44 @@
 # CrateCheck
 
-An offline return desk for a six-piece tactile geography kit. The audio guide calls out socket numbers. The tray in [mixed.json](examples/mixed.json) has all six tiles, yet five descriptions point at the wrong reliefs.
+A teacher returns all six tactile maps. The audio guide says “touch the ridge in seat 1” and a child feels a river delta. **Can a loan desk fix the tray using just one empty pad?**
 
-**Can it be put back in order with one staging pad?** Yes. It takes seven lifts. A second sheet with the same number of readings, [collision.json](examples/collision.json), calls for a recount instead. Two sockets both claim CONE, and FOLD has no reading.
+[Try the offline exercise · English / 中文](https://github.com/americafckyeahhhhh-coder/cratecheck/releases/download/v1.0.0/cratecheck.html) · [Replay the evidence](REPLAY.md) · [Windows and Linux checks](https://github.com/americafckyeahhhhh-coder/cratecheck/actions/workflows/replay.yml)
 
-## Run locally
+![The first five tiles are in the wrong seats. Two cycles require four and three lifts.](docs/tray.svg)
 
-Use Node.js 24 and npm, from the root of this checkout. The install fetches locked packages. All checks after installation run locally, with no model or registry calls.
+Save the HTML file and open it in a modern browser. Step through the moves, then select **Duplicate ID**. The tray still has six readings, but two seats claim CONE and none reports FOLD. The desk stops. Open the rule cards below the tray to see why. The offline exercise uses saved results. To check the live MCP and CLI path, use the commands below.
+
+## Run the check
+
+From this directory with Node.js 24 and npm, install the locked packages once. Verification and planning then run locally with no account, model, or hosted service.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
-node scripts/review.mjs examples/mixed.json
+node scripts/review.mjs examples/mixed.json examples/rescan.json
 ```
 
-A plan exits with status 1. Use `node scripts/review.mjs examples/mixed.json examples/rescan.json` to review a separate simulated follow-up. The program never releases a kit.
+Each invocation of `review.mjs` verifies the pack, reads its rules over MCP and returns JSON with the relevant citations. A proposed move never counts as a new observation.
 
-## What is checked
+| File(s) after `node scripts/review.mjs` | Result | Exit |
+| --- | --- | --- |
+| [examples/mixed.json](examples/mixed.json) | RESEAT · seven lifts | 1 |
+| [examples/collision.json](examples/collision.json) | HOLD · re-read seats 5 and 6 | 2 |
+| [examples/pad-occupied.json](examples/pad-occupied.json) | HOLD · clear the pad first | 2 |
+| [examples/rescan.json](examples/rescan.json) | IN_PLACE · one clean observation | 0 |
+| `examples/mixed.json examples/rescan.json` | RECHECKED · distinct follow-up matches | 0 |
 
-- [Four original field cards](cards/) encode the seat key, intake rules, movement constraints and independent rescan requirement. Each includes a Chinese summary. Only those four files enter the V5 image.
-- [The evidence directory](evidence/) contains the portable image, policy, pin and four exported Knolo receipt bundles with verify and cite output.
-- [The verifier](scripts/evidence.mjs) rebuilds the image, mounts the distributed bytes over local MCP, runs fresh searches, reads each returned object and compares it with the source. It verifies the original receipts, compares stable query results and reads the declarative rules from the MCP responses.
-- [The planner](src/desk.mjs) consumes those records. [A separate breadth-first search](test/desk.test.mjs) checks the minimum lift count for all 720 permutations using all 5,040 states, including states with a tile on the pad.
+## Inside the pack
 
-A receipt verifies a lookup. It cannot establish that an observer read the right tile or moved anything. All data are fictional. This example was developed, tested and documented with OpenAI Codex.
+[Four original cards](cards/) specify the seat key, intake checks, legal moves and rescan. Each has an English explanation, a declarative JSON rule and a Chinese summary. [The planner](src/desk.mjs) consumes the returned records. An [independent breadth-first search](test/desk.test.mjs) checks its lift count for all 720 returns, exploring 5,040 states including occupied pads.
+
+[relief.v5](evidence/relief.v5) · [Pin](evidence/pin.json) · [Receipt bundles and outputs](evidence/) · [How to reuse the pack](REPLAY.md)
+
+```text
+sha256     f211dd764155b8ac75005cb8a3dddd4c39307b112d3ef0a31147c6eccede8f03
+stateRoot  sha256-5d8815b588e18ba9b00307ca0aa89d9ea949331fa7d3c0bcdbba98cc210852c7
+```
+
+Receipts establish retrieval integrity. They cannot establish who scanned the tray, what physically moved, or whether to lend it again. All records and teaching materials are fictional. Built and tested with OpenAI Codex.
 
 [Apache-2.0](LICENSE) · [Notice](NOTICE) · [Knolo](https://github.com/HiveForensics-AI/knolo-core)
