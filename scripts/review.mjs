@@ -8,7 +8,7 @@ import { createDesk } from '../src/desk.mjs';
 const paths=process.argv.slice(2);
 if(paths.length<1 || paths.length>2) {
   console.error('Usage: node scripts/review.mjs RETURN.json [FOLLOW_UP.json]');
-  process.exitCode=2;
+  process.exitCode=3;
 } else {
   try {
     const sheets=paths.map(file=>{
