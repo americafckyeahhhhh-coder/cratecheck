@@ -27,5 +27,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
-      - run: node scripts/review.mjs examples/mixed.json examples/rescan.json
+      - run: node --test test/cli.test.mjs
+      - run: node --check web/desk.js
+      - run: npm run viewer
       - run: git diff --exit-code

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;form-action 'none';base-uri 'none'">
+<title>CrateCheck · Relief Kit 06</title>
+<style>/* STYLE */</style>
+<header>
+  <div class="frame mast">
+    <div class="brand">
+      <svg width="35" height="37" viewBox="0 0 40 42" aria-hidden="true">
+        <path d="M3 11 20 2 37 11 20 20Z" fill="#ffaa4c"/>
+        <path d="M3 15 18 23V40L3 32Z" fill="#587be5"/>
+        <path d="M37 15 22 23V40L37 32Z" fill="#263e93"/>
+        <path d="M9 26 19 32 32 24" stroke="#fff" fill="none" stroke-width="2.8"/>
+      </svg>CrateCheck
+    </div>
+    <div class="settings"><span data-en="Offline exercise" data-zh="离线练习"></span><button id="language">中文</button></div>
+  </div>
+</header>
+<main class="frame">
+  <div class="intro">
+    <div>
+      <div class="kicker" data-en="LOAN DESK    /    RELIEF–06" data-zh="教具借还处　/　浮雕套件 06"></div>
+      <h1 data-en="Is the kit back in order?" data-zh="六件教具，放对位置了吗？"></h1>
+      <p data-en="The audio guide uses seat numbers. A full tray can still tell the wrong story." data-zh="讲解按槽位编号播放。即使教具都在，顺序错了也会听错讲解。"></p>
+    </div>
+    <button id="edit" data-en="Edit readings" data-zh="编辑记录"></button>
+  </div>
+  <nav id="scenes" aria-label="Cases"></nav>
+  <div class="desk">
+    <section class="tray">
+      <div class="row title"><h2 data-en="Teaching tray" data-zh="浮雕教具盘"></h2><span id="view"></span></div>
+      <div class="board">
+        <div id="tiles"></div>
+        <div class="strip"><div id="pad"></div><div id="caption" aria-live="polite"></div></div>
+      </div>
+      <div class="keyline">
+        <span data-en="01–06 · Required tile above each seat" data-zh="01–06 · 槽位上方标明应放教具"></span>
+        <span class="flag" data-en="Wrong seat" data-zh="位置有误"></span>
+      </div>
+    </section>
+    <section class="card">
+      <div id="status" role="status"></div>
+      <h2 id="headline"></h2>
+      <p id="detail"></p>
+      <div id="plan"></div>
+      <div id="controls">
+        <button id="start" data-en="Reset" data-zh="复位"></button>
+        <button id="back" data-en="Back" data-zh="上一步"></button>
+        <button id="forward" class="primary"></button>
+      </div>
+      <div id="caution"></div>
+    </section>
+  </div>
+  <section class="proof">
+    <div class="row">
+      <h2 data-en="Where the rules came from" data-zh="判断依据"></h2>
+      <span class="kicker" data-en="KNOLO   /   V5" data-zh="KNOLO　/　V5"></span>
+    </div>
+    <p data-en="These are saved query records. Open a card to see exactly what was retrieved. The receipts cover the lookups, never the physical tray." data-zh="展开下方卡片可看当时检索到的规则。存档回执只核对规则检索，不能证明实物已归位。"></p>
+    <div id="cards"></div>
+    <details><summary data-en="Check the original evidence locally" data-zh="在本地复验原始证据"></summary><pre id="pins"></pre></details>
+  </section>
+  <footer><span data-en="Fictional teaching kit · Human sign-off required" data-zh="虚构教学案例 · 由工作人员作最终确认"></span><span>CrateCheck 1.0 · Apache-2.0</span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="row"><h2 id="editTitle" data-en="Record a return" data-zh="录入归还情况"></h2><button id="cancel" data-en="Cancel" data-zh="取消"></button></div>
+  <p data-en="Read the actual tile in each numbered seat. Choose Unknown if a label is missing." data-zh="按编号选择各槽实物。看不清标识时，选择“未知”。"></p>
+  <div id="entries"></div>
+  <label class="check"><input id="padClear" type="checkbox"><span data-en="The staging pad is empty" data-zh="暂存垫上没有物品"></span></label>
+  <div class="row"><button id="mix" data-en="Shuffle tiles" data-zh="打乱顺序"></button><button class="primary" id="run" data-en="Check return" data-zh="核对记录"></button></div>
+</dialog>
+<details class="frame notice"><summary>Apache License 2.0</summary><pre><!-- NOTICE --></pre></details>
+<noscript>This local exercise uses JavaScript.</noscript>
+<script>
+"use strict";
+/* CODE */
+</script>
+</html>

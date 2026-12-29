@@ -12,7 +12,8 @@
     "test": "node --test test/desk.test.mjs && node scripts/verify.mjs",
     "verify": "node scripts/verify.mjs",
     "rebuild": "node scripts/verify.mjs rebuild",
-    "review": "node scripts/review.mjs"
+    "review": "node scripts/review.mjs",
+    "viewer": "node scripts/viewer.mjs"
   },
   "dependencies": {
     "@knolo/box": "0.1.2",
